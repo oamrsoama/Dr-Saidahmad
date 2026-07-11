@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dr. Saidahmad — Cosmetic Dentistry · Smile Design & Veneers</title>
+<meta name="description" content="A private cosmetic dentistry practice specialising in smile design, porcelain veneers, crowns and esthetic restorations." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,144,300;1,144,300;1,144,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui'],
+        display: ['Fraunces', 'serif'],
+      },
+      colors: {
+        bg:        '#FAFAF8',
+        card:      '#FFFFFF',
+        primary:   '#0E4A52',
+        secondary: '#1F7A8C',
+        accent:    '#C7A96B',
+        ink:       '#1B1B1B',
+        muted:     '#6D6D6D',
+        hairline:  '#E7E4DC',
+        onyx:      '#0A2F34',
+      }
+    }
+  }
+}
+</script>
+
+<style>
+*{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',ui-sans-serif,system-ui,sans-serif;background:#FAFAF8;color:#1B1B1B;overflow-x:hidden}
+::selection{background:#C7A96B;color:#0E4A52}
+
+/* ---- Eyebrow ---- */
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;display:inline-flex;align-items:center;gap:14px;color:#0E4A52}
+.eyebrow::before{content:'';width:32px;height:1px;background:currentColor;opacity:.6}
+.eyebrow.center::after{content:'';width:32px;height:1px;background:currentColor;opacity:.6}
+
+/* ---- Display type ---- */
+.display-h1{font-family:'Manrope',sans-serif;font-weight:300;letter-spacing:-.03em;line-height:.98}
+.display-h1 em,.display-h2 em{font-family:'Fraunces',serif;font-style:italic;font-weight:300;letter-spacing:-.02em}
+.display-h2{font-family:'Manrope',sans-serif;font-weight:300;letter-spacing:-.025em;line-height:1.02}
+.lead{font-size:17px;line-height:1.7;color:#6D6D6D;font-weight:400}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;border-radius:999px;font-weight:500;font-size:14px;letter-spacing:.02em;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,background .3s ease,color .3s ease;position:relative;overflow:hidden}
+.btn-primary{background:#0E4A52;color:#FAFAF8;box-shadow:0 20px 45px -20px rgba(14,74,82,.55)}
+.btn-primary:hover{background:#0A2F34;transform:translateY(-2px);box-shadow:0 30px 60px -20px rgba(14,74,82,.7)}
+.btn-primary .arrow{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.btn-primary:hover .arrow{transform:translateX(4px)}
+.btn-ghost{color:#0E4A52;border:1px solid rgba(14,74,82,.25);background:transparent}
+.btn-ghost:hover{background:#0E4A52;color:#FAFAF8;border-color:#0E4A52;transform:translateY(-2px)}
+.btn-gold{background:#C7A96B;color:#0A2F34;box-shadow:0 20px 45px -20px rgba(199,169,107,.7)}
+.btn-gold:hover{background:#b6975a;transform:translateY(-2px);box-shadow:0 25px 55px -20px rgba(199,169,107,.85)}
+
+/* ---- Nav ---- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:22px 0;transition:padding .35s ease,background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
+.nav.scrolled{padding:12px 0;background:rgba(250,250,248,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);box-shadow:0 1px 0 rgba(27,27,27,.05)}
+.nav a.link{position:relative;font-size:13px;letter-spacing:.03em;color:#1B1B1B;padding-bottom:3px}
+.nav a.link::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:#C7A96B;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.nav a.link:hover::after{width:100%}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0E4A52,#1F7A8C);display:grid;place-items:center;color:#C7A96B;font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:22px;box-shadow:0 8px 22px -8px rgba(14,74,82,.55);letter-spacing:-.02em}
+
+/* ---- Hero ---- */
+.hero{position:relative;min-height:100vh;padding:140px 0 80px;overflow:hidden}
+.hero-grain{position:absolute;inset:0;background-image:radial-gradient(rgba(14,74,82,.05) 1px,transparent 1px);background-size:24px 24px;opacity:.5;pointer-events:none;mask-image:radial-gradient(circle at 30% 30%,black 20%,transparent 70%);-webkit-mask-image:radial-gradient(circle at 30% 30%,black 20%,transparent 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.blob-a{width:520px;height:520px;background:rgba(31,122,140,.14);top:-160px;right:-140px;animation:floatA 16s ease-in-out infinite}
+.blob-b{width:380px;height:380px;background:rgba(199,169,107,.16);bottom:-120px;left:-100px;animation:floatB 18s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,50px)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-40px)}}
+
+.hero-portrait{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(14,74,82,.35);aspect-ratio:4/5}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.hero-portrait:hover img{transform:scale(1.03)}
+.vert-text{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.5em;font-size:10px;color:#6D6D6D;text-transform:uppercase}
+
+.rating-card{position:absolute;left:-30px;bottom:40px;background:#FFF;padding:18px 22px;border-radius:18px;box-shadow:0 30px 80px -30px rgba(14,74,82,.35);display:flex;align-items:center;gap:14px;max-width:300px;animation:floatCard 6s ease-in-out infinite}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stars{color:#C7A96B;font-size:12px;letter-spacing:2px}
+.rating-card .num{font-family:'Fraunces',serif;font-weight:400;font-size:30px;line-height:1;color:#0E4A52}
+.years-card{position:absolute;right:-20px;top:40px;background:#0E4A52;color:#FAFAF8;padding:22px 26px;border-radius:18px;box-shadow:0 30px 80px -30px rgba(14,74,82,.6);text-align:center;animation:floatCard 7s ease-in-out infinite reverse}
+.years-card .num{font-family:'Fraunces',serif;font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em;color:#C7A96B}
+.years-card .lbl{font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-top:4px;opacity:.8}
+
+/* ---- Marquee ---- */
+.marquee{display:flex;gap:60px;animation:scroll 40s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:rgba(250,250,248,.7);white-space:nowrap}
+.marquee-item i{color:#C7A96B;font-size:8px}
+
+/* ---- Before / After ---- */
+.ba-frame{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.5);aspect-ratio:3/2;background:#0A2F34;user-select:none;-webkit-user-select:none;touch-action:none}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 50%);will-change:clip-path}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.9);box-shadow:0 0 24px rgba(0,0,0,.5);transform:translateX(-50%);cursor:ew-resize}
+.ba-knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:999px;background:#FFF;display:grid;place-items:center;box-shadow:0 15px 40px rgba(0,0,0,.4),0 0 0 8px rgba(255,255,255,.15);color:#0E4A52;font-size:18px;transition:transform .3s ease}
+.ba-handle:hover .ba-knob{transform:translate(-50%,-50%) scale(1.08)}
+.ba-tag{position:absolute;top:20px;padding:8px 16px;border-radius:999px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;background:rgba(0,0,0,.5);color:#FAFAF8;backdrop-filter:blur(10px)}
+.ba-tag.before{left:20px}
+.ba-tag.after{right:20px;background:rgba(199,169,107,.9);color:#0A2F34}
+
+/* ---- Services ---- */
+.service-card{position:relative;background:#FFF;border:1px solid #E7E4DC;border-radius:24px;padding:40px 32px;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease,border-color .3s ease;overflow:hidden;cursor:pointer}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 40px 90px -40px rgba(14,74,82,.28);border-color:transparent}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(199,169,107,.05) 100%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.service-card:hover::before{opacity:1}
+.service-num{font-size:11px;letter-spacing:.32em;color:#6D6D6D;font-weight:500}
+.service-icon{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,rgba(14,74,82,.08),rgba(199,169,107,.12));display:grid;place-items:center;color:#0E4A52;font-size:24px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.service-card:hover .service-icon{transform:rotate(-6deg) scale(1.05);color:#C7A96B}
+.service-more{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#0E4A52;letter-spacing:.05em}
+.service-more .arrow{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.service-card:hover .service-more .arrow{transform:translateX(6px)}
+.service-feature{background:#0E4A52;color:#FAFAF8;border:none;padding:48px 44px}
+.service-feature .service-num,.service-feature .muted-text{color:rgba(250,250,248,.6)}
+.service-feature .service-icon{background:rgba(199,169,107,.15);color:#C7A96B}
+.service-feature:hover .service-icon{color:#FAFAF8;background:rgba(255,255,255,.15)}
+.service-feature .service-more{color:#C7A96B}
+.service-feature img{border-radius:16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+
+/* ---- Why choose us ---- */
+.reason-row{display:grid;grid-template-columns:60px 1fr auto;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid #E7E4DC;transition:padding .4s ease}
+.reason-row:hover{padding-left:8px}
+.reason-num{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:36px;color:#C7A96B;line-height:1}
+.reason-title{font-size:22px;font-weight:400;letter-spacing:-.01em;color:#1B1B1B;margin-bottom:6px}
+.reason-icon{width:42px;height:42px;border-radius:12px;background:rgba(14,74,82,.06);display:grid;place-items:center;color:#0E4A52}
+
+/* ---- Gallery masonry ---- */
+.masonry{columns:3;column-gap:20px}
+@media(max-width:1024px){.masonry{columns:2}}
+@media(max-width:640px){.masonry{columns:1}}
+.masonry .cell{break-inside:avoid;margin-bottom:20px;position:relative;border-radius:18px;overflow:hidden;cursor:pointer;background:#0A2F34}
+.masonry .cell img{width:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.masonry .cell:hover img{transform:scale(1.06);opacity:.85}
+.masonry .cell::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));opacity:0;transition:opacity .5s ease}
+.masonry .cell:hover::after{opacity:1}
+.cell-caption{position:absolute;left:20px;right:20px;bottom:20px;color:#FAFAF8;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.masonry .cell:hover .cell-caption{opacity:1;transform:translateY(0)}
+.cell-caption .type{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#C7A96B}
+.cell-caption .zoom{width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);display:grid;place-items:center;color:#FAFAF8;font-size:12px}
+
+/* ---- Journey ---- */
+.journey{position:relative}
+.journey-line{position:absolute;left:0;right:0;top:42px;height:1px;background:repeating-linear-gradient(90deg,#C7A96B 0 6px,transparent 6px 14px);opacity:.4}
+@media(max-width:768px){.journey-line{display:none}}
+.journey-step{position:relative;text-align:center;padding:0 12px}
+.journey-dot{width:84px;height:84px;border-radius:999px;background:#FAFAF8;border:1px solid #E7E4DC;display:grid;place-items:center;margin:0 auto 24px;position:relative;z-index:2;transition:all .4s ease;color:#0E4A52;font-size:22px}
+.journey-step:hover .journey-dot{background:#0E4A52;color:#C7A96B;border-color:#0E4A52;transform:translateY(-4px);box-shadow:0 30px 60px -20px rgba(14,74,82,.35)}
+.journey-num{position:absolute;top:-8px;right:-4px;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:#C7A96B}
+
+/* ---- Testimonials ---- */
+.quote-card{background:#FFF;border:1px solid #E7E4DC;border-radius:24px;padding:40px 36px;position:relative;transition:transform .4s ease,box-shadow .4s ease}
+.quote-card:hover{transform:translateY(-6px);box-shadow:0 40px 90px -40px rgba(14,74,82,.28)}
+.quote-mark{font-family:'Fraunces',serif;font-style:italic;color:#C7A96B;font-size:96px;line-height:.6;position:absolute;top:30px;left:30px;opacity:.25}
+.avatar{width:52px;height:52px;border-radius:999px;object-fit:cover;border:2px solid #FFF;box-shadow:0 0 0 1px #E7E4DC}
+
+/* ---- Booking ---- */
+.field-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#6D6D6D;margin-bottom:10px;display:block}
+.field{width:100%;background:transparent;border:none;border-bottom:1px solid #E7E4DC;padding:12px 0 14px;font-family:inherit;font-size:16px;color:#1B1B1B;outline:none;transition:border-color .3s ease}
+.field:focus{border-bottom-color:#0E4A52}
+.field::placeholder{color:#A9A79E}
+select.field{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%236D6D6D' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 4px center}
+
+/* ---- WhatsApp ---- */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:80;width:60px;height:60px;border-radius:999px;background:#25D366;color:#FFF;display:grid;place-items:center;font-size:26px;box-shadow:0 20px 45px -15px rgba(37,211,102,.6);transition:transform .3s ease}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float::before{content:'';position:absolute;inset:0;border-radius:999px;border:2px solid rgba(37,211,102,.5);animation:pulseRing 2s ease-out infinite}
+@keyframes pulseRing{0%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
+
+/* ---- Lightbox ---- */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(10,47,52,.94);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:40px}
+.lightbox.active{display:flex}
+.lightbox img{max-width:90vw;max-height:88vh;border-radius:20px;box-shadow:0 60px 120px -30px rgba(0,0,0,.6)}
+.lightbox-close{position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:999px;background:rgba(255,255,255,.1);color:#FAFAF8;display:grid;place-items:center;cursor:pointer;transition:all .3s ease}
+.lightbox-close:hover{background:#C7A96B;color:#0A2F34}
+
+/* ---- Reveal ---- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.delay-1{transition-delay:.1s}
+.reveal.delay-2{transition-delay:.2s}
+.reveal.delay-3{transition-delay:.3s}
+.reveal.delay-4{transition-delay:.4s}
+
+/* ---- Mobile menu ---- */
+.mobile-menu{position:fixed;inset:0;background:#FAFAF8;z-index:70;padding:100px 32px 40px;transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{display:block;font-size:32px;font-weight:300;letter-spacing:-.02em;padding:14px 0;border-bottom:1px solid #E7E4DC;color:#1B1B1B}
+.mobile-menu a em{font-family:'Fraunces',serif;font-style:italic;color:#C7A96B;font-size:14px;display:inline-block;width:30px}
+
+/* ---- Loader ---- */
+#loader{position:fixed;inset:0;z-index:200;background:#FAFAF8;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s ease}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-mark{font-family:'Fraunces',serif;font-style:italic;font-size:48px;color:#0E4A52;position:relative;letter-spacing:-.02em}
+.loader-mark::after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:1px;background:#C7A96B;transform-origin:left;animation:loadLine 1.6s ease-in-out infinite}
+@keyframes loadLine{0%,100%{transform:scaleX(0)}50%{transform:scaleX(1)}}
+
+/* ---- Helpers ---- */
+.rule{height:1px;background:linear-gradient(90deg,transparent,#E7E4DC 20%,#E7E4DC 80%,transparent)}
+.rule-dark{height:1px;background:linear-gradient(90deg,transparent,rgba(250,250,248,.15) 20%,rgba(250,250,248,.15) 80%,transparent)}
+section{position:relative}
+.section-pad{padding:120px 0}
+@media(max-width:768px){.section-pad{padding:80px 0}}
+
+@media(max-width:768px){
+  .hero-portrait{aspect-ratio:3/4;max-width:460px;margin:0 auto}
+  .years-card{top:20px;right:10px;padding:16px 20px}
+  .years-card .num{font-size:34px}
+  .rating-card{left:10px;bottom:20px;max-width:240px;padding:14px 18px}
+  .rating-card .num{font-size:24px}
+  .display-h1{font-size:44px!important;line-height:1!important}
+  .display-h2{font-size:34px!important}
+  .journey-step+.journey-step{margin-top:36px}
+  .service-feature{padding:36px 28px}
+  .quote-mark{font-size:72px;top:20px;left:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark">S</div>
+</div>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <span class="brand-mark">S</span>
+      <span class="hidden sm:flex flex-col leading-tight">
+        <span class="font-medium text-[15px] tracking-tight text-ink">Dr. Saidahmad</span>
+        <span class="text-[10px] tracking-[0.28em] uppercase text-muted">Cosmetic Dentistry</span>
+      </span>
+    </a>
+    <div class="hidden lg:flex items-center gap-9">
+      <a href="#services" class="link">Services</a>
+      <a href="#gallery" class="link">Smile Gallery</a>
+      <a href="#journey" class="link">The Journey</a>
+      <a href="#stories" class="link">Stories</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#book" class="btn btn-primary hidden md:inline-flex" style="padding:14px 22px;">
+        Book Consultation
+        <span class="arrow"><i class="fa-solid fa-arrow-right text-[11px]"></i></span>
+      </a>
+      <button id="menuBtn" class="lg:hidden w-11 h-11 rounded-full border border-hairline grid place-items-center text-ink" aria-label="Open menu">
+        <i class="fa-solid fa-bars text-[14px]"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services"><em>01</em> Services</a>
+  <a href="#gallery"><em>02</em> Smile Gallery</a>
+  <a href="#journey"><em>03</em> The Journey</a>
+  <a href="#stories"><em>04</em> Stories</a>
+  <a href="#book"><em>05</em> Book</a>
+</div>
+
+<!-- ========= HERO ========= -->
+<section class="hero" id="top">
+  <div class="hero-grain"></div>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10 relative z-10">
+    <div class="grid lg:grid-cols-12 gap-16 items-center">
+
+      <!-- Left -->
+      <div class="lg:col-span-7 relative">
+        <div class="hidden lg:block absolute left-[-40px] top-4 bottom-4">
+          <span class="vert-text">Cosmetic Dentistry · Smile Design</span>
+        </div>
+        <div class="reveal"><span class="eyebrow">A Private Cosmetic Dentistry Studio</span></div>
+        <h1 class="display-h1 mt-8 text-[64px] md:text-[92px] reveal delay-1">
+          Crafting <em>natural</em> smiles<br class="hidden md:block">
+          with quiet <em>precision.</em>
+        </h1>
+        <p class="lead mt-8 max-w-[540px] reveal delay-2">
+          A boutique practice devoted to the art of cosmetic dentistry — porcelain veneers, minimally invasive smile design, and esthetic restorations for a discerning international clientele.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-4 reveal delay-3">
+          <a href="#book" class="btn btn-primary">
+            Book Consultation
+            <span class="arrow"><i class="fa-solid fa-arrow-right text-[11px]"></i></span>
+          </a>
+          <a href="#gallery" class="btn btn-ghost">
+            <i class="fa-regular fa-circle-play text-[13px]"></i>
+            View Smile Gallery
+          </a>
+        </div>
+        <div class="mt-16 grid grid-cols-3 gap-8 max-w-[560px] reveal delay-4">
+          <div>
+            <div class="font-display text-[38px] leading-none text-primary" style="font-weight:300;">1,200<span class="text-accent">+</span></div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-muted mt-2">Smiles Refined</div>
+          </div>
+          <div>
+            <div class="font-display text-[38px] leading-none text-primary" style="font-weight:300;">14<span class="text-accent">y</span></div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-muted mt-2">Practice Years</div>
+          </div>
+          <div>
+            <div class="font-display text-[38px] leading-none text-primary" style="font-weight:300;">4.98<span class="text-accent">/5</span></div>
+            <div class="text-[11px] tracking-[0.28em] uppercase text-muted mt-2">Client Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: doctor portrait -->
+      <div class="lg:col-span-5 relative reveal delay-2">
+        <div class="hero-portrait">
+          <img src="assets/doctor.png" alt="Dr. Saidahmad — cosmetic dentist portrait" loading="eager">
+        </div>
+        <div class="years-card">
+          <div class="num">14+</div>
+          <div class="lbl">Years<br>Practice</div>
+        </div>
+        <div class="rating-card">
+          <div class="num">4.98</div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="text-[11px] text-muted mt-1">from 380 reviews</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee bar -->
+<div class="bg-primary py-6 overflow-hidden">
+  <div class="marquee">
+    <span class="marquee-item">Smile Design Specialist <i class="fa-solid fa-circle"></i></span>
+    <span class="marquee-item">American Academy of Cosmetic Dentistry <i class="fa-solid fa-circle"></i></span>
+    <span class="marquee-item">Digital Smile Design · Certified Master <i class="fa-solid fa-circle"></i></span>
+    <span class="marquee-item">International Standards of Esthetic Dentistry <i class="fa-solid fa-circle"></i></span>
+    <span class="marquee-item">Smile Design Specialist <i class="fa-solid fa-circle"></i></span>
+    <span class="marquee-item">American Academy of Cosmetic Dentistry <i class="fa-solid fa-circle"></i></span>
+    <span class="marquee-item">Digital Smile Design · Certified Master <i class="fa-solid fa-circle"></i></span>
+    <span class="marquee-item">International Standards of Esthetic Dentistry <i class="fa-solid fa-circle"></i></span>
+  </div>
+</div>
+
+<!-- ========= SERVICES ========= -->
+<section class="section-pad" id="services" style="background:#FAFAF8;">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10">
+    <div class="grid md:grid-cols-12 items-end gap-8 mb-16">
+      <div class="md:col-span-7 reveal">
+        <span class="eyebrow">Considered Services</span>
+        <h2 class="display-h2 mt-6 text-[44px] md:text-[64px] text-ink">
+          Every discipline<br class="hidden md:block"> in <em>one atelier.</em>
+        </h2>
+      </div>
+      <div class="md:col-span-5 reveal delay-1">
+        <p class="lead">From the first digital smile preview to the final polish — every stage of your treatment happens under one roof, with the same pair of hands.</p>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-6 gap-6">
+      <!-- Featured -->
+      <div class="service-card service-feature md:col-span-3 md:row-span-2 reveal">
+        <div class="flex items-start justify-between mb-8">
+          <span class="service-num">01</span>
+          <div class="service-icon"><i class="fa-solid fa-tooth"></i></div>
+        </div>
+        <h3 class="font-display italic text-[36px] leading-[1.05] text-white/95" style="font-weight:300;">Smile Design</h3>
+        <p class="mt-4 text-[14px] leading-[1.7]" style="color:rgba(250,250,248,.7);">
+          A bespoke plan crafted around the geometry of your face, the character of your speech, and the story you want your smile to tell — visualised digitally before a single tooth is touched.
+        </p>
+        <div class="mt-8">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="Smile design" class="w-full h-[280px] object-cover">
+        </div>
+        <div class="mt-8 flex items-center justify-between">
+          <span class="service-more">Explore treatment <span class="arrow">→</span></span>
+          <span class="text-[11px] tracking-[0.24em] uppercase" style="color:rgba(199,169,107,.9);">Signature</span>
+        </div>
+      </div>
+      <div class="service-card md:col-span-3 reveal delay-1">
+        <div class="flex items-start justify-between mb-8">
+          <span class="service-num">02</span>
+          <div class="service-icon"><i class="fa-solid fa-gem"></i></div>
+        </div>
+        <h3 class="text-[26px] font-light tracking-tight text-ink">Porcelain Veneers</h3>
+        <p class="text-muted text-[14px] leading-[1.7] mt-3 max-w-[380px]">Hand-layered lithium disilicate veneers — 0.3mm thin, custom-stained by ceramist to mimic the translucency of natural enamel.</p>
+        <div class="mt-8 service-more">Explore treatment <span class="arrow">→</span></div>
+      </div>
+      <div class="service-card md:col-span-3 reveal delay-2">
+        <div class="flex items-start justify-between mb-8">
+          <span class="service-num">03</span>
+          <div class="service-icon"><i class="fa-solid fa-crown"></i></div>
+        </div>
+        <h3 class="text-[26px] font-light tracking-tight text-ink">Ceramic Crowns</h3>
+        <p class="text-muted text-[14px] leading-[1.7] mt-3 max-w-[380px]">Full-contour zirconia and e.max restorations — indistinguishable from neighbouring teeth, engineered to last decades.</p>
+        <div class="mt-8 service-more">Explore treatment <span class="arrow">→</span></div>
+      </div>
+      <div class="service-card md:col-span-2 reveal delay-2">
+        <div class="flex items-start justify-between mb-8">
+          <span class="service-num">04</span>
+          <div class="service-icon"><i class="fa-solid fa-camera-retro"></i></div>
+        </div>
+        <h3 class="text-[22px] font-light tracking-tight text-ink">Dental Photography</h3>
+        <p class="text-muted text-[13px] leading-[1.7] mt-3">Studio-grade documentation of every case — for planning, for records, and for you.</p>
+        <div class="mt-6 service-more">Explore <span class="arrow">→</span></div>
+      </div>
+      <div class="service-card md:col-span-2 reveal delay-3">
+        <div class="flex items-start justify-between mb-8">
+          <span class="service-num">05</span>
+          <div class="service-icon"><i class="fa-solid fa-microscope"></i></div>
+        </div>
+        <h3 class="text-[22px] font-light tracking-tight text-ink">Esthetic Restoration</h3>
+        <p class="text-muted text-[13px] leading-[1.7] mt-3">Micro-composite artistry, layered under magnification for invisible repairs.</p>
+        <div class="mt-6 service-more">Explore <span class="arrow">→</span></div>
+      </div>
+      <div class="service-card md:col-span-2 reveal delay-3">
+        <div class="flex items-start justify-between mb-8">
+          <span class="service-num">06</span>
+          <div class="service-icon"><i class="fa-regular fa-face-smile"></i></div>
+        </div>
+        <h3 class="text-[22px] font-light tracking-tight text-ink">Whitening &amp; Care</h3>
+        <p class="text-muted text-[13px] leading-[1.7] mt-3">Gentle in-office whitening protocols paired with a lifetime after-care plan.</p>
+        <div class="mt-6 service-more">Explore <span class="arrow">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= WHY CHOOSE US ========= -->
+<section class="section-pad" style="background:#FFF;">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10">
+    <div class="grid lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5 reveal">
+        <div class="relative">
+          <div class="rounded-[24px] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="Dental studio" class="w-full h-[560px] object-cover">
+          </div>
+          <div class="absolute -bottom-8 -right-8 bg-primary text-white p-8 rounded-2xl w-[260px]" style="box-shadow:0 20px 60px -30px rgba(14,74,82,.55);">
+            <div class="font-display italic text-[52px] leading-none" style="font-weight:300;color:#C7A96B;">98<span class="text-white text-[24px]">%</span></div>
+            <div class="text-[11px] tracking-[0.28em] uppercase mt-3 opacity-70">Patient satisfaction across five years of anonymous review</div>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="reveal">
+          <span class="eyebrow">Why Patients Choose Us</span>
+          <h2 class="display-h2 mt-6 text-[40px] md:text-[54px] text-ink">The details<br>you feel, not the ones you see.</h2>
+        </div>
+        <div class="mt-14">
+          <div class="reason-row reveal">
+            <div class="reason-num">01</div>
+            <div>
+              <div class="reason-title">One Doctor, Start to Finish</div>
+              <p class="text-muted text-[14px] leading-[1.7] max-w-[520px]">A single practitioner from consultation to final polish — no handoffs, no interns, no compromise on continuity of care.</p>
+            </div>
+            <div class="reason-icon"><i class="fa-regular fa-user"></i></div>
+          </div>
+          <div class="reason-row reveal delay-1">
+            <div class="reason-num">02</div>
+            <div>
+              <div class="reason-title">Digital-First Planning</div>
+              <p class="text-muted text-[14px] leading-[1.7] max-w-[520px]">3D intraoral scans, digital wax-ups and DSD software — you preview your new smile before we begin.</p>
+            </div>
+            <div class="reason-icon"><i class="fa-solid fa-cube"></i></div>
+          </div>
+          <div class="reason-row reveal delay-2">
+            <div class="reason-num">03</div>
+            <div>
+              <div class="reason-title">Naturally Undetectable</div>
+              <p class="text-muted text-[14px] leading-[1.7] max-w-[520px]">A restraint-first philosophy: results that look like the smile you were born with, only better.</p>
+            </div>
+            <div class="reason-icon"><i class="fa-solid fa-leaf"></i></div>
+          </div>
+          <div class="reason-row reveal delay-2">
+            <div class="reason-num">04</div>
+            <div>
+              <div class="reason-title">Personalised Treatment</div>
+              <p class="text-muted text-[14px] leading-[1.7] max-w-[520px]">Extended appointments, unhurried consultations, and a treatment plan shaped around your life.</p>
+            </div>
+            <div class="reason-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          </div>
+          <div class="reason-row reveal delay-3">
+            <div class="reason-num">05</div>
+            <div>
+              <div class="reason-title">Comfort-First Approach</div>
+              <p class="text-muted text-[14px] leading-[1.7] max-w-[520px]">Modern anaesthesia and sedation options — treatment without the memory of treatment.</p>
+            </div>
+            <div class="reason-icon"><i class="fa-solid fa-feather"></i></div>
+          </div>
+          <div class="reason-row reveal delay-3" style="border-bottom:none;">
+            <div class="reason-num">06</div>
+            <div>
+              <div class="reason-title">International Standards</div>
+              <p class="text-muted text-[14px] leading-[1.7] max-w-[520px]">Modern equipment, premium materials, and clinical protocols that meet the highest global benchmarks.</p>
+            </div>
+            <div class="reason-icon"><i class="fa-solid fa-award"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SMILE GALLERY ========= -->
+<section class="section-pad" id="gallery" style="background:#FAFAF8;">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
+      <div class="reveal">
+        <span class="eyebrow">The Smile Gallery</span>
+        <h2 class="display-h2 mt-6 text-[44px] md:text-[64px] text-ink">
+          An archive of<br><em>quiet</em> confidence.
+        </h2>
+      </div>
+      <div class="reveal delay-1 max-w-md md:text-right">
+        <p class="lead">A curated selection of recent work. Every image is a real patient, photographed in our studio.</p>
+      </div>
+    </div>
+    <div class="masonry reveal delay-1">
+      <div class="cell" data-full="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=80" alt="Case 1"><div class="cell-caption"><div><div class="type">Case · 217</div><div class="text-[15px] mt-1">Porcelain Veneers</div></div><div class="zoom"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div></div>
+      <div class="cell" data-full="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Case 2"><div class="cell-caption"><div><div class="type">Case · 224</div><div class="text-[15px] mt-1">Smile Design · Full Arch</div></div><div class="zoom"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div></div>
+      <div class="cell" data-full="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" alt="Case 3"><div class="cell-caption"><div><div class="type">Case · 231</div><div class="text-[15px] mt-1">Anterior Restoration</div></div><div class="zoom"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div></div>
+      <div class="cell" data-full="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="Case 4"><div class="cell-caption"><div><div class="type">Case · 238</div><div class="text-[15px] mt-1">Ceramic Crowns</div></div><div class="zoom"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div></div>
+      <div class="cell" data-full="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=800&q=80" alt="Case 5"><div class="cell-caption"><div><div class="type">Case · 244</div><div class="text-[15px] mt-1">Composite Bonding</div></div><div class="zoom"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div></div>
+      <div class="cell" data-full="https://images.unsplash.com/photo-1594824004897-4e0edabbe1cd?auto=format&fit=crop&w=1600&q=80"><img src="https://images.unsplash.com/photo-1594824004897-4e0edabbe1cd?auto=format&fit=crop&w=800&q=80" alt="Case 6"><div class="cell-caption"><div><div class="type">Case · 251</div><div class="text-[15px] mt-1">Digital Smile Preview</div></div><div class="zoom"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div></div>
+    </div>
+    <div class="text-center mt-16 reveal">
+      <a href="#book" class="btn btn-ghost">Enquire about your case <i class="fa-solid fa-arrow-right text-[11px]"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= PATIENT JOURNEY ========= -->
+<section class="section-pad" id="journey" style="background:#FFF;">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10">
+    <div class="text-center max-w-3xl mx-auto mb-20">
+      <div class="reveal"><span class="eyebrow center">The Patient Journey</span></div>
+      <h2 class="display-h2 mt-6 text-[44px] md:text-[60px] text-ink reveal delay-1">
+        Four <em>quiet</em> steps.<br>One considered smile.
+      </h2>
+      <p class="lead mt-6 max-w-[640px] mx-auto reveal delay-2">From the first digital preview to the final polish — a slow, deliberate process. Nothing hurried, nothing overlooked.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-12 journey relative">
+      <div class="journey-line"></div>
+      <div class="journey-step reveal">
+        <div class="journey-dot"><i class="fa-regular fa-message"></i><span class="journey-num">01</span></div>
+        <h3 class="text-[20px] font-light tracking-tight text-ink">Private Consultation</h3>
+        <p class="text-muted text-[14px] leading-[1.7] mt-3 max-w-xs mx-auto">A 60-minute conversation — your history, your hopes, your reference photos. No treatment yet, only understanding.</p>
+      </div>
+      <div class="journey-step reveal delay-1">
+        <div class="journey-dot"><i class="fa-solid fa-computer"></i><span class="journey-num">02</span></div>
+        <h3 class="text-[20px] font-light tracking-tight text-ink">Digital Planning</h3>
+        <p class="text-muted text-[14px] leading-[1.7] mt-3 max-w-xs mx-auto">Intraoral scans, DSD wax-ups, a 3D preview of your future smile. Nothing begins until you approve.</p>
+      </div>
+      <div class="journey-step reveal delay-2">
+        <div class="journey-dot"><i class="fa-solid fa-microscope"></i><span class="journey-num">03</span></div>
+        <h3 class="text-[20px] font-light tracking-tight text-ink">Refined Treatment</h3>
+        <p class="text-muted text-[14px] leading-[1.7] mt-3 max-w-xs mx-auto">Two to three appointments — unhurried, magnified, precise. Handled by one practitioner, start to finish.</p>
+      </div>
+      <div class="journey-step reveal delay-3">
+        <div class="journey-dot"><i class="fa-solid fa-heart"></i><span class="journey-num">04</span></div>
+        <h3 class="text-[20px] font-light tracking-tight text-ink">The Final Smile</h3>
+        <p class="text-muted text-[14px] leading-[1.7] mt-3 max-w-xs mx-auto">Reveal photography, aftercare kit, a lifetime maintenance schedule. The moment we all wait for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TESTIMONIALS ========= -->
+<section class="section-pad" id="stories" style="background:#FAFAF8;">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+      <div class="reveal">
+        <span class="eyebrow">Stories</span>
+        <h2 class="display-h2 mt-6 text-[44px] md:text-[60px] text-ink">
+          Told in the words of<br><em>the people</em> who lived them.
+        </h2>
+      </div>
+      <div class="reveal delay-1">
+        <div class="flex items-center gap-3">
+          <div class="stars text-[16px]">★★★★★</div>
+          <div class="text-muted text-[13px]"><strong class="text-ink">4.98/5</strong> · 380 reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="quote-card reveal">
+        <span class="quote-mark">"</span>
+        <p class="text-[16px] leading-[1.75] text-ink relative z-10 mt-4">I researched clinics for six months. The moment I sat down I knew. He sees the smile no one else did — the one hiding under years of quick fixes.</p>
+        <div class="mt-8 flex items-center gap-4">
+          <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Isabella R.">
+          <div>
+            <div class="text-[15px] font-medium text-ink">Isabella R.</div>
+            <div class="text-[11px] tracking-[0.24em] uppercase text-muted mt-1">Porcelain Veneers</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card reveal delay-1">
+        <span class="quote-mark">"</span>
+        <p class="text-[16px] leading-[1.75] text-ink relative z-10 mt-4">Not once did I feel like a patient — I felt like a guest of a very careful, very quiet friend. The result speaks for itself.</p>
+        <div class="mt-8 flex items-center gap-4">
+          <img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Layla H.">
+          <div>
+            <div class="text-[15px] font-medium text-ink">Layla H.</div>
+            <div class="text-[11px] tracking-[0.24em] uppercase text-muted mt-1">Smile Design</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card reveal delay-2">
+        <span class="quote-mark">"</span>
+        <p class="text-[16px] leading-[1.75] text-ink relative z-10 mt-4">Three months later I still catch myself smiling in shop windows. The work is invisible — that's the point. My friends can't tell what I did.</p>
+        <div class="mt-8 flex items-center gap-4">
+          <img class="avatar" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80" alt="Marcus D.">
+          <div>
+            <div class="text-[15px] font-medium text-ink">Marcus D.</div>
+            <div class="text-[11px] tracking-[0.24em] uppercase text-muted mt-1">Anterior Crowns</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= BOOK APPOINTMENT ========= -->
+<section class="section-pad" id="book" style="background:#0E4A52;color:#FAFAF8;">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10">
+    <div class="grid lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5 reveal">
+        <span class="eyebrow" style="color:#C7A96B;">The First Step</span>
+        <h2 class="display-h2 mt-6 text-[40px] md:text-[56px]">
+          Reserve a<br><em>private</em> consultation.
+        </h2>
+        <p class="mt-6 text-[15px] leading-[1.75]" style="color:rgba(250,250,248,.7);">
+          We will contact you within one working day. Consultations are held privately, with no obligation.
+        </p>
+        <div class="mt-12 space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl grid place-items-center" style="background:rgba(199,169,107,.15);color:#C7A96B;"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="text-[11px] tracking-[0.28em] uppercase" style="color:rgba(250,250,248,.55);">Concierge</div>
+              <div class="mt-1">+44 20 7946 0000</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl grid place-items-center" style="background:rgba(199,169,107,.15);color:#C7A96B;"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <div class="text-[11px] tracking-[0.28em] uppercase" style="color:rgba(250,250,248,.55);">Hours</div>
+              <div class="mt-1">Monday to Friday · 09:00 – 19:00<br>Saturday · By appointment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 reveal delay-1">
+        <form class="bg-white/[0.03] border border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-sm" onsubmit="event.preventDefault();document.getElementById('bookThanks').classList.remove('hidden');this.reset();" novalidate>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <label class="field-label" style="color:rgba(250,250,248,.55);">Your Name</label>
+              <input class="field" style="color:#FAFAF8;border-color:rgba(250,250,248,.15);" type="text" placeholder="Full name" required>
+            </div>
+            <div>
+              <label class="field-label" style="color:rgba(250,250,248,.55);">Phone</label>
+              <input class="field" style="color:#FAFAF8;border-color:rgba(250,250,248,.15);" type="tel" placeholder="+971 · · ·" required>
+            </div>
+            <div>
+              <label class="field-label" style="color:rgba(250,250,248,.55);">Treatment of Interest</label>
+              <select class="field" style="color:#FAFAF8;border-color:rgba(250,250,248,.15);background-color:transparent;">
+                <option style="color:#1B1B1B;">Smile Design</option>
+                <option style="color:#1B1B1B;">Porcelain Veneers</option>
+                <option style="color:#1B1B1B;">Ceramic Crowns</option>
+                <option style="color:#1B1B1B;">Esthetic Restoration</option>
+                <option style="color:#1B1B1B;">Whitening &amp; Care</option>
+                <option style="color:#1B1B1B;">Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" style="color:rgba(250,250,248,.55);">Preferred Date</label>
+              <input class="field" style="color:#FAFAF8;border-color:rgba(250,250,248,.15);color-scheme:dark;" type="date">
+            </div>
+            <div class="md:col-span-2">
+              <label class="field-label" style="color:rgba(250,250,248,.55);">A Note (Optional)</label>
+              <textarea class="field" style="color:#FAFAF8;border-color:rgba(250,250,248,.15);resize:none;" rows="3" placeholder="Anything you'd like us to know…"></textarea>
+            </div>
+          </div>
+          <div class="mt-10 flex flex-wrap items-center gap-6 justify-between">
+            <p class="text-[12px] max-w-[300px]" style="color:rgba(250,250,248,.45);">Your details remain private — held under the same discretion as your medical record.</p>
+            <button class="btn btn-gold" type="submit">
+              Reserve My Consultation
+              <span class="arrow"><i class="fa-solid fa-arrow-right text-[11px]"></i></span>
+            </button>
+          </div>
+          <div id="bookThanks" class="hidden mt-8 p-5 rounded-2xl border" style="background:rgba(199,169,107,.1);border-color:rgba(199,169,107,.35);color:#C7A96B;">
+            <i class="fa-solid fa-check-circle mr-2"></i> Thank you. We will reach out within one working day.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#0A2F34;color:#FAFAF8;" class="pt-24 pb-10">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10">
+    <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="brand-mark" style="background:linear-gradient(135deg,#C7A96B,#a58548);color:#0A2F34;">S</span>
+          <div class="leading-tight">
+            <div class="font-medium text-[16px]">Dr. Saidahmad</div>
+            <div class="text-[10px] tracking-[0.28em] uppercase" style="color:rgba(250,250,248,.5);">Cosmetic Dentistry</div>
+          </div>
+        </div>
+        <p class="text-[15px] leading-[1.7] max-w-md" style="color:rgba(250,250,248,.6);">
+          A private cosmetic dentistry practice devoted to smile design, porcelain veneers and esthetic restoration for an international clientele.
+        </p>
+        <div class="mt-8 flex items-center gap-3">
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 grid place-items-center text-[13px] hover:border-accent hover:text-accent transition"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 grid place-items-center text-[13px] hover:border-accent hover:text-accent transition"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 grid place-items-center text-[13px] hover:border-accent hover:text-accent transition"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="lg:col-span-2">
+        <div class="text-[11px] tracking-[0.32em] uppercase mb-6" style="color:#C7A96B;">Practice</div>
+        <ul class="space-y-3 text-[14px]" style="color:rgba(250,250,248,.7);">
+          <li><a href="#services" class="hover:text-white transition">Services</a></li>
+          <li><a href="#work" class="hover:text-white transition">Transformations</a></li>
+          <li><a href="#gallery" class="hover:text-white transition">Smile Gallery</a></li>
+          <li><a href="#journey" class="hover:text-white transition">Patient Journey</a></li>
+          <li><a href="#stories" class="hover:text-white transition">Patient Stories</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="text-[11px] tracking-[0.32em] uppercase mb-6" style="color:#C7A96B;">A Note from the Doctor</div>
+        <p class="text-[14px] leading-[1.7]" style="color:rgba(250,250,248,.7);">
+          "The most beautiful smile is the one nobody notices. Only its owner knows it was ever anything else."
+        </p>
+        <p class="text-[12px] mt-4" style="color:rgba(199,169,107,.9);font-family:'Fraunces',serif;font-style:italic;">— Dr. Saidahmad</p>
+      </div>
+    </div>
+    <div class="rule-dark"></div>
+    <div class="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="text-[12px]" style="color:rgba(250,250,248,.45);">© 2026 Dr. Saidahmad · Cosmetic Dentistry. All rights reserved.</div>
+      <div class="flex items-center gap-6 text-[12px]" style="color:rgba(250,250,248,.45);">
+        <a href="#" class="hover:text-white transition">Privacy</a>
+        <a href="#" class="hover:text-white transition">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/442079460000" class="wa-float" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></div>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+// Loader
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('hidden'),500)});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>30)});
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn'),mobileMenu=document.getElementById('mobileMenu');
+let menuOpen=false;
+menuBtn?.addEventListener('click',()=>{
+  menuOpen=!menuOpen;
+  mobileMenu.classList.toggle('open',menuOpen);
+  menuBtn.innerHTML=menuOpen?'<i class="fa-solid fa-xmark text-[14px]"></i>':'<i class="fa-solid fa-bars text-[14px]"></i>';
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  menuOpen=false;mobileMenu.classList.remove('open');
+  menuBtn.innerHTML='<i class="fa-solid fa-bars text-[14px]"></i>';
+}));
+
+// Reveal on scroll
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Lightbox
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg');
+document.querySelectorAll('.cell').forEach(cell=>{
+  cell.addEventListener('click',()=>{lbImg.src=cell.dataset.full||cell.querySelector('img').src;lb.classList.add('active')});
+});
+document.getElementById('lightboxClose').addEventListener('click',()=>lb.classList.remove('active'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('active')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('active')});
+</script>
+</body>
+</html>
